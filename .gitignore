@@ -1,0 +1,5 @@
+bin/
+*.sfc
+*.smc
+*.sfrom
+*.clvs
