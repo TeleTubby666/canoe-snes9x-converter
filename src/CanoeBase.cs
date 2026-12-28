@@ -32,7 +32,7 @@ namespace StateConv
         static void Header(GameInfo g, byte[] P)
         {
             byte[] r = g.Rom; int h = g.Header; const int o = 0x228e08; bool maker = r[h + 0x1a] == 0x33;
-            P[o] = (byte)(g.HiRom || g.ExHiRom || g.Chip == "SDD1" ? 1 : 0); P[o + 1] = r[h + 0x18]; P[o + 2] = r[h + 0x15]; P[o + 3] = r[h + 0x16]; P[o + 4] = r[h + 0x17]; P[o + 5] = r[h + 0x19];
+            P[o] = (byte)(g.HiRom || g.ExHiRom || g.Chip == "SDD1" && Bin.U16(r, 0xffdc) + Bin.U16(r, 0xffde) == 0xffff ? 1 : 0); P[o + 1] = r[h + 0x18]; P[o + 2] = r[h + 0x15]; P[o + 3] = r[h + 0x16]; P[o + 4] = r[h + 0x17]; P[o + 5] = r[h + 0x19];
             Bin.P32(P, o + 8, (uint)Bin.U16(r, h + 0x1e)); Bin.P32(P, o + 12, (uint)Bin.U16(r, h + 0x1c)); if (h >= 0x10) { Buffer.BlockCopy(r, h - 14, P, o + 16, 4); if (maker) Buffer.BlockCopy(r, h - 16, P, o + 21, 2); }
             if (!maker) { P[o + 21] = r[h + 0x1a]; P[o + 22] = r[h + 0x1b]; } Buffer.BlockCopy(r, h, P, o + 24, 21);
         }

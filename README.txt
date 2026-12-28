@@ -1,5 +1,5 @@
-Canoe <-> snes9x: save converter 1.2.1
-====================================
+Canoe <-> snes9x: save converter 1.2.2
+======================================
 
 This program converts saves of the SNES Classic Mini (Canoe, .clvs export from
 hakchi) to files for the normal snes9x and back. No installation: just start
@@ -58,6 +58,10 @@ WHAT DOES NOT WORK
 - Savestates of snes9x 1.52 and older.
 - Street Fighter Alpha 2 and Star Ocean (S-DD1): with the normal ROM, Canoe shows
   garbled graphics, with or without conversion.
+- Tales of Phantasia (Japan) needs sluffy's Canoe patch on the console. Towards
+  Canoe, select the patched ROM; the snes9x saves may come from the unpatched ROM.
+  Towards snes9x, select the unpatched ROM and use it in snes9x: snes9x freezes
+  when it loads any savestate of the patched ROM, even its own.
 - Games with 239 picture lines are shifted a little to the right after loading.
   Canoe does the same with its own suspend points.
 - A converted state has no rewind history on the console.
@@ -71,7 +75,8 @@ WHAT HAS BEEN TESTED
 - Console -> snes9x: 243 states with snes9x 1.57, 1.60 and 1.63. The format for
   1.53 was only spot-checked, and not with 1.53 itself.
 - The window ran under Wine and Mono.
-- NOT tested yet: real Windows, the import in hakchi and the real console.
+- By a first user: saves of a couple of games, without problems. Not tested
+  systematically: real Windows, the import in hakchi and the real console.
 
 
 COMMAND LINE

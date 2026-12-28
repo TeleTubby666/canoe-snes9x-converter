@@ -51,7 +51,7 @@ namespace StateConv
             if (s.Battery != null)
             {
                 if (!s.BatterySigned) Say(Kind.Warn, T.BatteryHash);
-                if (game != null && game.SramSize > 0 && game.SramSize != s.Battery.Length) Say(Kind.Warn, T.F(T.BatterySize, s.Battery.Length, game.SramSize));
+                if (game != null && game.SramSize > 0 && game.SramSize != s.Battery.Length && !game.SameBattery(s.Battery.Length)) Say(Kind.Warn, T.F(T.BatterySize, s.Battery.Length, game.SramSize));
                 Write(Path.Combine(open(), name + ".srm"), s.Battery); Say(Kind.Ok, T.F(T.BatteryOut, name + ".srm"));
             }
             foreach (var p in s.Points)
@@ -93,7 +93,7 @@ namespace StateConv
             int size = game != null ? CanoeBase.SramSize(game) : 0, preset = Preset >= 0 ? Preset : game != null ? PresetOf(game) : 0, range = old != null && old.BatterySigned && old.Battery != null && Preset < 0 ? old.BatteryRange : Sram.RangeOf(preset);
             if (battery != null)
             {
-                if (size > 0 && size != battery.Length) { Say(Kind.Warn, T.F(T.BatterySize, battery.Length, size)); battery = Bin.Fit(battery, size); }
+                if (size > 0 && size != battery.Length) { if (!game.SameBattery(battery.Length)) Say(Kind.Warn, T.F(T.BatterySize, battery.Length, size)); battery = Bin.Fit(battery, size); }
                 else if (size == 0 && game != null) { Say(Kind.Warn, T.NoBattery); battery = null; }
                 else if (size == 0 && (battery.Length & battery.Length - 1) != 0) { int n = 2048; while (n < battery.Length) n *= 2; battery = Bin.Fit(battery, n); }
             }
@@ -108,7 +108,7 @@ namespace StateConv
                 {
                     if (free.Count == 0) throw new ConvException(T.NoSlot);
                     if (Array.IndexOf(CanoeKnows, game.Chip) < 0 && !Force) throw new ConvException(T.F(T.ChipRefused, game.Chip));
-                    if (game.Chip == "SDD1" && string.IsNullOrEmpty(game.SfromCode)) Say(Kind.Warn, T.NoSdd1);
+                    if (game.PackedGraphics && string.IsNullOrEmpty(game.SfromCode)) Say(Kind.Warn, T.NoSdd1);
                     var w = new List<string>(); if (RomCheck.Foreign(game.Rom, RomCheck.Memory(p.Snap))) { if (!Force) throw new ConvException(T.MaybeOtherRom); w.Add(T.MaybeOtherRom); }
                     byte[] png = Picture.FromSnapshot(p.Snap, game.Title), sram; var c = S9xToCanoe.Convert(p.Snap, CanoeBase.Make(game), game, w); sram = c.Sram; byte[] br = c.Save();
                     int n = free.Contains(p.Slot) ? p.Slot : free[0]; free.Remove(n); string dir = code + "/suspendpoint" + n + "/"; if (first == null) first = sram; files.RemoveAll(e => e.Name.StartsWith(dir));

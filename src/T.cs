@@ -4,7 +4,7 @@ namespace StateConv
     public static class T
     {
         public static string F(string f, params object[] a) { return string.Format(f, a); }
-        public const string Title = "Canoe ⇄ snes9x", Version = "1.2.1";
+        public const string Title = "Canoe ⇄ snes9x", Version = "1.2.2";
         public static readonly string[] FormatNames = { "1.57 or newer (recommended)", "1.55 or 1.56", "1.54.1", "1.53" };
         public const string Intro = "Drop saves here: .clvs files from hakchi become snes9x files, snes9x files (.srm, .000 to .009) become a .clvs file.\nThe originals stay unchanged, existing files are never overwritten.";
         public const string ColFile = "File";
@@ -83,9 +83,10 @@ namespace StateConv
         public const string ClvsOut = "Done: {0}";
         public const string BadSfrom = "The .sfrom file is damaged.";
         public const string BadRom = "This is not a SNES ROM.";
-        public const string NoSdd1 = "S-DD1 game: Canoe cannot unpack this chip's compressed graphics by itself. Without a ROM version prepared for it, the picture on the console is garbled, with or without conversion.";
+        public const string NoSdd1 = "The save was converted, but this is an S-DD1 game: Canoe cannot unpack the chip's compressed graphics by itself. With this ROM the picture on the console is garbled, with or without conversion.";
         public const string ChipIdleCanoe = "The game uses the special chip {0}, which Canoe does not support. The state of the chip is lost and it starts empty; the game may therefore continue incorrectly.";
         public const string NoChipBlock = "The state of the special chip (block {0}) is missing in the snes9x savestate. Does the ROM match the savestate?";
+        public const string PatchedRom = "snes9x freezes when it loads a savestate of a ROM with this Canoe patch, even one of its own. Select the ROM without the Canoe patch here and use that one in snes9x; the save fits both.";
         public const string ChipIdle = "Canoe does not support the special chip {0}, so its state is not in the save. The chip starts empty; the game may therefore continue incorrectly.";
         public const string TipList = "The saves to convert. Drop files or folders anywhere on the window.\nThe direction is detected automatically. Press Del to remove the selected entries.";
         public const string TipAdd = "Choose saves: .clvs exports from hakchi, snes9x savestates (.000 to .009),\nbattery saves (.srm), or archives that contain them.";

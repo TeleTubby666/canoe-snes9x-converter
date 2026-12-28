@@ -64,6 +64,30 @@ namespace StateConv
             return "";
         }
 
+        // S-DD1 board: the first of the four 1 MB banks at $C0-$FF after the start, from the ROM's own code (LDA #n / STA $4804 / LDA #n+1 / STA $4805 / LDA #n+2 / STA $4806)
+        public int FirstBank()
+        {
+            byte[] r = Rom; for (int i = 0; i + 15 <= r.Length; i++) if (r[i] == 0xa9 && r[i + 2] == 0x8d && r[i + 3] == 4 && r[i + 4] == 0x48 && r[i + 5] == 0xa9 && r[i + 6] == r[i + 1] + 1 && r[i + 7] == 0x8d && r[i + 8] == 5 && r[i + 9] == 0x48
+                && r[i + 10] == 0xa9 && r[i + 11] == r[i + 1] + 2 && r[i + 12] == 0x8d && r[i + 13] == 6 && r[i + 14] == 0x48) return r[i + 1] & 7;
+            return 0;
+        }
+
+        // The Canoe patch copies its own code to the second 8 KB of the save RAM when the game starts (LDA #length-1 / LDX #from / LDY #$6000 / MVN $F0,$B1) and calls it there.
+        // A state that comes from the unpatched ROM does not have it.
+        public void CopyPatchCode(byte[] sram)
+        {
+            byte[] r = Rom; for (int i = 0; i + 12 <= r.Length; i++) if (r[i] == 0xa9 && r[i + 3] == 0xa2 && r[i + 6] == 0xa0 && r[i + 7] == 0 && r[i + 8] == 0x60 && r[i + 9] == 0x54 && r[i + 10] == 0xb1 && r[i + 11] == 0xf0)
+            {
+                int n = Bin.U16(r, i + 1) + 1, from = (i & ~0xfffff) + Bin.U16(r, i + 4); if (from + n <= r.Length && 0x2000 + n <= sram.Length) Buffer.BlockCopy(r, from, sram, 0x2000, n); return;
+            }
+        }
+
+        // 8 KB of save RAM in the original, 16 KB with the Canoe patch: the second half holds no save
+        public bool SameBattery(int size) { return Title == "TALES OF PHANTASIA" && (size == 0x2000 || size == 0x4000); }
+
+        // the games that need the chip's decompression, in their original size; other ROMs only use its memory banks
+        public bool PackedGraphics { get { return Chip == "SDD1" && (Title.StartsWith("STREET FIGHTER") && Rom.Length <= 0x400000 || Title.StartsWith("STAR OCEAN") && Rom.Length <= 0x600000); } }
+
         public bool Pal { get { return Country >= 2 && Country <= 12 || Country == 17; } }
 
         // the code hakchi gives a game: CLV-U- and five letters made of the CRC32 of the ROM file

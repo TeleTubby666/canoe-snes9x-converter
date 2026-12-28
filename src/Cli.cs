@@ -8,8 +8,8 @@ using System.Text;
 
 [assembly: AssemblyTitle("Canoe <-> snes9x")]
 [assembly: AssemblyProduct("CanoeSnes9x")]
-[assembly: AssemblyVersion("1.2.1.0")]
-[assembly: AssemblyFileVersion("1.2.1.0")]
+[assembly: AssemblyVersion("1.2.2.0")]
+[assembly: AssemblyFileVersion("1.2.2.0")]
 [assembly: TargetFramework(".NETFramework,Version=v4.5")]
 
 namespace StateConv

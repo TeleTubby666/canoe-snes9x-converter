@@ -11,7 +11,7 @@ A Windows program that converts saves of the SNES Classic Mini (Canoe, exported 
 - The originals are never changed, and existing files are never overwritten.
 - No ROMs and no emulator are included.
 
-> **Status:** tested with several hundred games on a PC, but not yet on real Windows, with the hakchi import or on a real console.
+> **Status:** tested with several hundred games on a PC. A first user has converted saves of a couple of games without problems.
 > Please export your saves in hakchi before you import anything. See [What has been tested](#what-has-been-tested).
 
 ## Installation
@@ -88,6 +88,9 @@ If it still fails, please open an issue with the name and region of the game, yo
 - **Special chips:** Canoe does not support DSP-2, DSP-3, DSP-4, ST010, ST011, ST018, SPC7110, OBC1 and S-RTC. Savestates of these games are
   refused towards Canoe. Towards snes9x, the chip starts empty and the program warns. Battery saves work.
 - **Street Fighter Alpha 2 and Star Ocean (S-DD1):** with the normal ROM, Canoe shows garbled graphics, with or without conversion.
+- **Tales of Phantasia (Japan)** needs sluffy's Canoe patch on the console. Towards Canoe, select the patched ROM here; the snes9x saves may come from the
+  unpatched ROM. Towards snes9x, select the unpatched ROM and use it in snes9x: snes9x freezes when it loads any savestate of the patched ROM, even its
+  own.
 - **Games with 239 picture lines** are shifted a little to the right after loading. Canoe does the same with its own suspend points.
 - A converted state has no rewind history on the console.
 - Savestates of snes9x 1.52 and older are not supported.
@@ -98,7 +101,7 @@ If it still fails, please open an issue with the name and region of the game, yo
 - Savestates written by snes9x 1.57, 1.60, 1.62.3 and 1.63.
 - Console to snes9x: 243 states with snes9x 1.57, 1.60 and 1.63. The format for 1.53 was only spot-checked, and not with 1.53 itself.
 - The window under Wine and Mono.
-- **Not tested yet:** real Windows, the import in hakchi and a real console.
+- By a first user: saves of a couple of games. Not tested systematically: real Windows, the import in hakchi and a real console.
 
 ## Command line
 

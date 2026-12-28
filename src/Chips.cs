@@ -18,6 +18,7 @@ namespace StateConv
             if (c.FlagDsp1 != 0) Dsp1.ToS9x(c, s);
             string chip = game == null ? "" : game.Chip;
             if (chip == "SDD1") for (int i = 0; i < 4; i++) f[0x4804 + i] = (byte)(RomPage(c.Map, 0xc00 + i * 0x100) >> 20 & 7);
+            if (chip == "SDD1" && game.FirstBank() != 0) warn.Add(T.PatchedRom);
             // chips that the original Canoe does not have: snes9x needs their blocks, but the chip starts idle
             if (chip == "DSP2" || c.FlagDsp1 != 0 && game == null) { s.Struct["DP2"] = new Dictionary<string, long[]>(); s["DP2", "waiting4command"] = 1; }
             if (chip == "DSP4" || c.FlagDsp1 != 0 && game == null) { s.Struct["DP4"] = new Dictionary<string, long[]>(); s["DP4", "waiting4command"] = 1; }
@@ -80,7 +81,13 @@ namespace StateConv
             if (c.FlagFx != 0) { Need(s, "SFX"); FxToCanoe(s, c, f); }
             if (c.FlagCx4 != 0) Buffer.BlockCopy(s.Raw.ContainsKey("CX4") ? s.Raw["CX4"] : Bin.Sub(f, 0x6000, 0x2000), 0, c.P, 0x2265c4, 0x2000);
             if (c.FlagDsp1 != 0) if (s.Struct.ContainsKey("DP1")) Dsp1.ToCanoe(s, c); else { Array.Clear(c.D, 0, c.D.Length); c.D[0] = 1; }
-            if (chip == "SDD1") for (int i = 0; i < 4; i++) { if (f[0x4804 + i] == 0 && i > 0 && f[0x4805] == 0) f[0x4804 + i] = (byte)i; Banks(c.Map, 0xc00 + i * 0x100, 0x100, (f[0x4804 + i] & 7) << 20, game == null ? 0 : game.Rom.Length); }
+            // no valid bank numbers: the state comes from a version of the game without S-DD1 (Tales of Phantasia before the Canoe patch), so take the banks the ROM sets at its start
+            if (chip == "SDD1")
+            {
+                bool set = false; for (int i = 1; i < 4; i++) set |= f[0x4804 + i] != f[0x4804]; for (int i = 0; i < 4; i++) set &= (f[0x4804 + i] & 0x78) == 0;
+                int first = set ? 0 : game.FirstBank(); for (int i = 0; i < 4; i++) { c.S[0xa6 + i] = (byte)(set ? f[0x4804 + i] : first + i); Banks(c.Map, 0xc00 + i * 0x100, 0x100, (c.S[0xa6 + i] & 7) << 20, game.Rom.Length); }   // the register, which the program can read back, and its effect
+                if (!set) game.CopyPatchCode(c.Sram);
+            }
             if (Array.IndexOf(Lost, chip) >= 0) warn.Add(T.F(T.ChipIdleCanoe, chip));
         }
 
