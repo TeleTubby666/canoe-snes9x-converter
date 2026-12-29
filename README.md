@@ -134,3 +134,7 @@ the snes9x core.
 
 Thanks to the snes9x team, whose source documents the snapshot format, and to Team Shinkansen for hakchi. This is an unofficial fan project, not
 connected with or endorsed by Nintendo, snes9x or hakchi. All trademarks belong to their owners.
+
+## License
+
+[MIT](LICENSE)
